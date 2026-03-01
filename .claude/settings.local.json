@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(npx vercel:*)",
+      "Bash(git:*)",
+      "Bash(gh repo:*)",
+      "Bash(where:*)",
+      "Bash(powershell:*)",
+      "Bash(winget install:*)",
+      "Bash(\"$GH\":*)",
+      "Bash(cmd:*)",
+      "Bash(powershell.exe:*)"
+    ]
+  }
+}
