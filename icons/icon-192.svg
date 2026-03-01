@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="32" fill="#0d4f6b"/>
+  <!-- Water waves -->
+  <path d="M0 130 Q48 115 96 130 T192 130 V192 H0Z" fill="#1a6b8a" opacity="0.6"/>
+  <path d="M0 145 Q48 130 96 145 T192 145 V192 H0Z" fill="#0a3d52"/>
+  <!-- Boat hull -->
+  <ellipse cx="96" cy="105" rx="28" ry="18" fill="#c4742f"/>
+  <ellipse cx="96" cy="108" rx="20" ry="13" fill="#d4965a"/>
+  <!-- Oars -->
+  <line x1="68" y1="100" x2="48" y2="120" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/>
+  <line x1="124" y1="100" x2="144" y2="120" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/>
+  <!-- Rower figure -->
+  <circle cx="96" cy="100" r="8" fill="#f0c070"/>
+  <rect x="90" y="106" width="12" height="10" rx="3" fill="#4488cc"/>
+</svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d4f6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Row &amp; Escape">
+  <meta name="description" content="A top-down rowing adventure – swipe to escape!">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Row &amp; Escape</title>
+</head>
+<body>
+  <!-- The main game canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Screen overlays (DOM UI layered over canvas) -->
+  <div id="screens">
+
+    <!-- ── START SCREEN ── -->
+    <div id="screen-start" class="screen active">
+      <div class="screen-center">
+        <div class="title-block">
+          <div class="title-icon">🚣</div>
+          <h1 class="game-title">ROW &amp; ESCAPE</h1>
+          <p class="game-sub">A rowing adventure</p>
+        </div>
+        <div class="btn-stack">
+          <button id="btn-play" class="btn-primary">▶ PLAY</button>
+          <button id="btn-continue" class="btn-secondary hidden">⚓ CONTINUE</button>
+        </div>
+        <p class="hint-text">Swipe over the boat to row</p>
+      </div>
+    </div>
+
+    <!-- ── LEVEL SELECT ── -->
+    <div id="screen-level-select" class="screen">
+      <div class="screen-header">
+        <button class="btn-icon btn-back-ls">←</button>
+        <h2 class="screen-title">CHOOSE LEVEL</h2>
+        <div class="spacer"></div>
+      </div>
+      <div id="level-list" class="level-list"></div>
+    </div>
+
+    <!-- ── GAME HUD (overlaid during play) ── -->
+    <div id="screen-game" class="screen game-hud hidden">
+      <div class="hud-top">
+        <button id="btn-pause" class="btn-icon">⏸</button>
+        <div id="hud-timer" class="hud-timer">0:00</div>
+        <div id="hud-score" class="hud-score">0</div>
+      </div>
+      <div id="hud-hearts" class="hud-hearts">
+        <span class="heart" id="heart-0">♥</span>
+        <span class="heart" id="heart-1">♥</span>
+        <span class="heart" id="heart-2">♥</span>
+      </div>
+      <div id="skill-bar" class="skill-bar">
+        <!-- Skill buttons injected by JS -->
+      </div>
+    </div>
+
+    <!-- ── PAUSE ── -->
+    <div id="screen-pause" class="screen overlay hidden">
+      <div class="screen-center">
+        <h2 class="screen-title">PAUSED</h2>
+        <div class="btn-stack">
+          <button id="btn-resume" class="btn-primary">▶ RESUME</button>
+          <button id="btn-quit" class="btn-secondary">✕ QUIT TO MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEVEL COMPLETE ── -->
+    <div id="screen-level-complete" class="screen hidden">
+      <div class="screen-center">
+        <h2 class="screen-title complete-title">LEVEL COMPLETE!</h2>
+        <div id="stars-display" class="stars-display"></div>
+        <div id="score-display" class="score-display"></div>
+        <div id="unlock-display" class="unlock-display"></div>
+        <div class="btn-stack">
+          <button id="btn-skills-after" class="btn-secondary">⚗ MANAGE SKILLS</button>
+          <button id="btn-next-level" class="btn-primary">→ NEXT LEVEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GAME OVER ── -->
+    <div id="screen-game-over" class="screen hidden">
+      <div class="screen-center">
+        <div class="go-icon">🌊</div>
+        <h2 class="screen-title">WASHED ASHORE</h2>
+        <p id="go-encourage" class="go-encourage"></p>
+        <div id="go-progress" class="go-progress"></div>
+        <div id="go-score" class="go-score"></div>
+        <div class="btn-stack">
+          <button id="btn-retry" class="btn-primary">↺ TRY AGAIN</button>
+          <button id="btn-go-menu" class="btn-secondary">⌂ MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SKILLS MENU ── -->
+    <div id="screen-skills" class="screen hidden">
+      <div class="screen-header">
+        <button class="btn-icon btn-back-skills">←</button>
+        <h2 class="screen-title">SKILLS</h2>
+        <div class="spacer"></div>
+      </div>
+      <p class="skills-hint">Equip up to 3 active skills</p>
+      <div id="equipped-slots" class="equipped-slots">
+        <!-- Injected by JS -->
+      </div>
+      <h3 class="skills-section-title">UNLOCKED SKILLS</h3>
+      <div id="skills-list" class="skills-list">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+  </div><!-- #screens -->
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
